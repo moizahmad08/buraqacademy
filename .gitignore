@@ -21,3 +21,4 @@ Thumbs.db
 
 # Local private receipt storage (dev fallback when Cloudflare R2 is not configured)
 .private-uploads/
+.neon
