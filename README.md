@@ -32,4 +32,5 @@ npm run db:seed
 npm run dev
 ```
 
-See `docs/LAUNCH_RUNBOOK.md` for VPS deployment, backup/restore drills, and exam-day SOPs.
+- **Hostinger Web Hosting (GitHub Deploy):** See `docs/HOSTINGER_DEPLOY.md`
+- **VPS Deployment & Exam-Day Runbook:** See `docs/LAUNCH_RUNBOOK.md`
