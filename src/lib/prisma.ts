@@ -10,7 +10,8 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient(): PrismaClient {
   const log: ("error" | "warn")[] =
     process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"];
-  const connectionString = process.env.DATABASE_URL;
+  const rawUrl = process.env.DATABASE_URL;
+  const connectionString = rawUrl?.trim().replace(/^["']|["']$/g, "");
 
   if (connectionString && connectionString.includes(".neon.tech")) {
     neonConfig.webSocketConstructor = ws;

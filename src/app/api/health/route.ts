@@ -25,16 +25,31 @@ export async function GET(request: NextRequest) {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
+    const dbUrl = process.env.DATABASE_URL ?? "";
     const code =
-      err && typeof err === "object" && "code" in err
-        ? String((err as { code?: unknown }).code)
+      err && typeof err === "object"
+        ? "errorCode" in err
+          ? String((err as { errorCode?: unknown }).errorCode)
+          : "code" in err
+          ? String((err as { code?: unknown }).code)
+          : "UNKNOWN"
         : "UNKNOWN";
+    const rawMessage =
+      err instanceof Error ? err.message : String(err ?? "Unknown error");
+    const safeMessage = rawMessage
+      .replace(/postgres(ql)?:\/\/[^\s"']+/gi, "[REDACTED_URL]")
+      .slice(0, 300);
+
     return NextResponse.json(
       {
         status: "error",
         db: "disconnected",
-        hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
+        hasDatabaseUrl: Boolean(dbUrl),
+        isNeonHost: dbUrl.includes(".neon.tech"),
+        hasQuotes: dbUrl.startsWith('"') || dbUrl.startsWith("'"),
         code,
+        errorName: err instanceof Error ? err.name : typeof err,
+        message: safeMessage,
         timestamp: new Date().toISOString(),
       },
       { status: 503 }
