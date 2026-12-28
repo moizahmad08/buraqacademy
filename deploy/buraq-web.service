@@ -1,0 +1,16 @@
+[Unit]
+Description=Buraq Academy Next.js Web Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=buraq
+WorkingDirectory=/opt/buraq-academy
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/buraq-academy/.env
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
