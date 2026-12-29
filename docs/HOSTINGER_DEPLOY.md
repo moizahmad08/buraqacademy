@@ -4,10 +4,11 @@ This repository is pre-configured for **Hostinger Node.js Web Apps** deployed di
 
 ---
 
-## 1. PostgreSQL Database (Important for Hostinger Web Hosting)
-Hostinger's Web Hosting (`hPanel`) provides MySQL by default, while Buraq Academy uses **PostgreSQL** (`prisma/schema.prisma`).
-- Create a free managed PostgreSQL database on **[Neon.tech](https://neon.tech)** or **[Supabase](https://supabase.com)** (takes 1 minute) and copy its `DATABASE_URL` connection string (SSL enabled).
-- **Important:** For Neon/Supabase, paste the pooled connection string into `DATABASE_URL`.
+## 1. Hostinger MySQL Database
+Buraq Academy is configured for **MySQL** (`prisma/schema.prisma`), which works natively on Hostinger Unlimited Web Hosting (`localhost:3306`) with zero outbound firewall blocks.
+1. Open **Hostinger hPanel → Databases → Management** and create a MySQL database + user.
+2. Note the **Database Name**, **Username**, and **Password** (use letters/numbers only in the password to avoid URL-encoding issues).
+3. Either import `prisma/migrations/20261229000000_init/migration.sql` via **phpMyAdmin**, or run `npm run db:deploy && npm run db:seed` via Hostinger SSH.
 
 ---
 
@@ -29,7 +30,7 @@ Add the following variables in Hostinger's **Environment Variables** panel:
 
 | Variable | Example / Description |
 | :--- | :--- |
-| `DATABASE_URL` | `postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require` |
+| `DATABASE_URL` | `mysql://DB_USER:DB_PASSWORD@localhost:3306/DB_NAME` |
 | `BETTER_AUTH_SECRET` | Random 64-character hex secret |
 | `BETTER_AUTH_URL` | `https://yourdomain.com` |
 | `NEXT_PUBLIC_APP_URL` | `https://yourdomain.com` |
@@ -45,7 +46,7 @@ Add the following variables in Hostinger's **Environment Variables** panel:
 ---
 
 ## 4. One-Time Database Migration & Seed
-Once `DATABASE_URL` is ready, run these two commands once (from Hostinger SSH/Terminal or from your local computer with `DATABASE_URL` pointed at Neon/Supabase):
+Once `DATABASE_URL` is ready, run these two commands once from Hostinger SSH/Terminal (or import `prisma/migrations/20261229000000_init/migration.sql` in phpMyAdmin):
 
 ```bash
 npm run db:deploy
