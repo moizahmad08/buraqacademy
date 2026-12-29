@@ -166,6 +166,7 @@ export async function POST(
         userId: studentUser.id,
         studentName: studentUser.name,
         studentEmail: studentUser.email,
+        studentPhone: studentUser.phoneE164,
         courseTitle,
         receiptNumber: result.receiptNumber,
         isWaiver,
@@ -234,6 +235,7 @@ export async function POST(
       userId: studentUser.id,
       studentName: studentUser.name,
       studentEmail: studentUser.email,
+      studentPhone: studentUser.phoneE164,
       courseTitle,
       reason: reason!,
     }).catch((err) => {

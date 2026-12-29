@@ -4,6 +4,7 @@ import { getServerSession } from "@/lib/auth";
 import { canAccessPaidStudentPortal } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { scoreExamAttempt } from "@/lib/cbt-engine";
+import { notifyStudentOfExamResult } from "@/lib/notifications";
 
 /**
  * Idempotent exam submission:
@@ -129,6 +130,21 @@ export async function POST(
         },
       });
     });
+
+    if (result.publishedAt) {
+      notifyStudentOfExamResult({
+        userId: session.user.id,
+        studentName: session.user.name,
+        studentPhone: session.user.phoneE164,
+        examTitle: attempt.exam.title,
+        attemptId: attempt.id,
+        finalScore: Number(result.finalScore),
+        maxScore: Number(result.maxScore),
+        percentage: Number(result.percentage),
+      }).catch((err) => {
+        console.error("[Submit] Exam result notification error:", err);
+      });
+    }
 
     return NextResponse.json({
       attemptId: attempt.id,
