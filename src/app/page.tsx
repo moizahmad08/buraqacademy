@@ -62,13 +62,21 @@ export default function HeroPage() {
           style={{ backgroundColor: "var(--theme-hero-bg)" }}
         >
           <AuroraBackground />
+          <div
+            aria-hidden="true"
+            className="hero-grid-pattern pointer-events-none absolute inset-0 z-[1]"
+          />
           <ParticlesCanvas />
 
           <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:items-center lg:px-8">
             <div className="lg:col-span-7">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-md">
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="ping-slow absolute inline-flex h-full w-full rounded-full bg-[#34D399]" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+                </span>
                 <Sparkles className="h-3.5 w-3.5 text-[#FDE047]" />
-                <ShinyText text="KP ETEA Teaching-Job CBT Preparation Platform" />
+                <ShinyText text="Admissions Open • KP ETEA All-in-One CBT Platform" />
               </div>
 
               <BlurText
@@ -171,31 +179,76 @@ export default function HeroPage() {
             borderColor: "var(--theme-card-border)",
           }}
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-10 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
             {[
-              { value: 20, suffix: "+", label: "Full-Length Timed CBTs" },
-              { value: 300, suffix: "+", label: "Concurrent Exam Capacity" },
-              { value: 100, suffix: "%", label: "Urdu & Arabic RTL Ready" },
-              { value: 1, prefix: "< ", suffix: "s", label: "Server Autosave Speed" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p
-                  className="text-3xl font-extrabold tabular-nums sm:text-4xl"
-                  style={{ color: "var(--theme-accent)" }}
+              {
+                value: 20,
+                suffix: "+",
+                label: "Full-Length Timed CBTs",
+                sub: "PST, CT, SST & all cadres",
+                icon: Clock,
+              },
+              {
+                value: 300,
+                suffix: "+",
+                label: "Concurrent Exam Capacity",
+                sub: "Zero-lag server timer",
+                icon: Cpu,
+              },
+              {
+                value: 100,
+                suffix: "%",
+                label: "Nastaliq Urdu & Arabic RTL",
+                sub: "Mobile & desktop ready",
+                icon: Languages,
+              },
+              {
+                value: 1,
+                prefix: "< ",
+                suffix: "s",
+                label: "Server Autosave Speed",
+                sub: "Offline retry queue",
+                icon: ShieldCheck,
+              },
+            ].map((stat, idx) => (
+              <AnimatedContent key={stat.label} delayMs={idx * 70}>
+                <div
+                  className="group flex h-full flex-col items-center rounded-2xl border p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  style={{
+                    backgroundColor: "var(--theme-card-subtle)",
+                    borderColor: "var(--theme-card-border)",
+                  }}
                 >
-                  <CountUp
-                    to={stat.value}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
-                  />
-                </p>
-                <p
-                  className="mt-1.5 text-xs font-semibold"
-                  style={{ color: "var(--theme-ink-secondary)" }}
-                >
-                  {stat.label}
-                </p>
-              </div>
+                  <span
+                    className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+                    style={{
+                      backgroundColor: "var(--theme-accent-soft)",
+                      color: "var(--theme-accent)",
+                    }}
+                  >
+                    <stat.icon className="h-5 w-5" />
+                  </span>
+                  <p
+                    className="text-3xl font-extrabold tabular-nums sm:text-4xl"
+                    style={{ color: "var(--theme-accent)" }}
+                  >
+                    <CountUp
+                      to={stat.value}
+                      prefix={stat.prefix}
+                      suffix={stat.suffix}
+                    />
+                  </p>
+                  <p className="mt-1.5 text-xs font-bold sm:text-sm">
+                    {stat.label}
+                  </p>
+                  <p
+                    className="mt-0.5 text-[11px]"
+                    style={{ color: "var(--theme-ink-secondary)" }}
+                  >
+                    {stat.sub}
+                  </p>
+                </div>
+              </AnimatedContent>
             ))}
           </div>
         </section>
@@ -421,78 +474,122 @@ export default function HeroPage() {
               className={cn(
                 "mt-10 grid gap-6",
                 DEMO_COURSES.length === 1
-                  ? "mx-auto max-w-3xl grid-cols-1"
+                  ? "mx-auto max-w-4xl grid-cols-1"
                   : "md:grid-cols-3"
               )}
             >
               {DEMO_COURSES.map((course, idx) => (
                 <AnimatedContent key={course.slug} delayMs={idx * 90}>
-                  <SpotlightCard className="h-full">
-                    <div className="flex h-full flex-col justify-between p-6 sm:p-8">
-                      <div>
-                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                          <Badge variant="blue">{course.cadreBadge}</Badge>
-                          <span className="rounded-lg bg-[#FEFCE8] px-3 py-1 text-xs font-extrabold text-[#A16207] border border-[#FDE047]/60">
-                            {course.feeLabel}
-                          </span>
+                  <div className="featured-course-ring">
+                    <div
+                      className="relative z-10 overflow-hidden rounded-[24px]"
+                      style={{ backgroundColor: "var(--theme-card-bg)" }}
+                    >
+                      {/* Top Luxury Course Header Banner */}
+                      <div
+                        className="relative overflow-hidden px-6 py-7 text-white sm:px-8"
+                        style={{ backgroundColor: "var(--theme-hero-bg)" }}
+                      >
+                        <AuroraBackground />
+                        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                              <Badge variant="gold">{course.cadreBadge}</Badge>
+                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                                <Sparkles className="h-3 w-3" />
+                                Everything Included
+                              </span>
+                            </div>
+                            <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                              {course.title}
+                            </h3>
+                          </div>
+                          <div className="shrink-0 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-left backdrop-blur-md sm:text-right">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5E1]">
+                              One-Time Fee
+                            </p>
+                            <p className="text-2xl font-extrabold text-[#FDE047] sm:text-3xl">
+                              {course.feeLabel}
+                            </p>
+                            <p className="text-[11px] text-[#CBD5E1]">
+                              {course.durationLabel}
+                            </p>
+                          </div>
                         </div>
-                        <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">
-                          {course.title}
-                        </h3>
+                      </div>
+
+                      {/* Body & Highlights */}
+                      <div className="p-6 sm:p-8">
                         <p
-                          className="mt-2.5 text-sm leading-relaxed sm:text-base"
+                          className="text-sm leading-relaxed sm:text-base"
                           style={{ color: "var(--theme-ink-secondary)" }}
                         >
                           {course.description}
                         </p>
 
                         <ul
-                          className={cn(
-                            "mt-6 grid gap-3 text-sm",
-                            DEMO_COURSES.length === 1 && "sm:grid-cols-2"
-                          )}
+                          className="mt-6 grid gap-3 text-sm sm:grid-cols-2"
                           style={{ color: "var(--theme-ink-secondary)" }}
                         >
                           {course.highlights.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 rounded-xl border p-3 transition-colors"
+                              style={{
+                                backgroundColor: "var(--theme-card-subtle)",
+                                borderColor: "var(--theme-card-border)",
+                              }}
+                            >
                               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
-                      </div>
 
-                      <div
-                        className="mt-7 flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
-                        style={{ borderColor: "var(--theme-card-border)" }}
-                      >
+                        {/* Official Easypaisa Payment Strip + CTA */}
                         <div
-                          className="text-xs space-y-0.5"
-                          style={{ color: "var(--theme-ink-secondary)" }}
+                          className="mt-7 flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+                          style={{
+                            backgroundColor: "var(--theme-card-subtle)",
+                            borderColor: "var(--theme-card-border)",
+                          }}
                         >
-                          <p>
-                            Access: <strong>{course.durationLabel}</strong>
-                          </p>
-                          <p>
-                            Easypaisa: <strong>0345 3027074</strong> (Farooq Ahmad Khan)
-                          </p>
+                          <div className="space-y-1 text-xs sm:text-sm">
+                            <p className="font-extrabold uppercase tracking-wider text-[#059669]">
+                              Official Easypaisa Account
+                            </p>
+                            <p className="font-mono text-base font-extrabold">
+                              {DEMO_PAYMENT_INSTRUCTIONS.accountNumber}
+                            </p>
+                            <p style={{ color: "var(--theme-ink-secondary)" }}>
+                              Title:{" "}
+                              <strong
+                                style={{ color: "var(--theme-ink-primary)" }}
+                              >
+                                {DEMO_PAYMENT_INSTRUCTIONS.accountTitle}
+                              </strong>
+                            </p>
+                          </div>
+
+                          <MagneticButton className="w-full sm:w-auto">
+                            <Link
+                              href={`/signup?course=${encodeURIComponent(course.slug)}`}
+                              className={cn(
+                                buttonVariants({
+                                  variant: "gold",
+                                  size: "lg",
+                                }),
+                                "w-full rounded-xl shadow-lg sm:w-auto"
+                              )}
+                            >
+                              Enroll Now — {course.feeLabel}
+                              <ArrowRight className="h-4 w-4" />
+                            </Link>
+                          </MagneticButton>
                         </div>
-                        <Link
-                          href={`/signup?course=${encodeURIComponent(course.slug)}`}
-                          className={cn(
-                            buttonVariants({
-                              variant: "primary",
-                              size: "default",
-                            }),
-                            DEMO_COURSES.length === 1 ? "sm:w-auto w-full" : "w-full"
-                          )}
-                        >
-                          Enroll in Complete Course
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
                       </div>
                     </div>
-                  </SpotlightCard>
+                  </div>
                 </AnimatedContent>
               ))}
             </div>
@@ -513,7 +610,18 @@ export default function HeroPage() {
             </h2>
           </AnimatedContent>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="relative mt-10">
+            {/* Desktop connecting gradient timeline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[16%] right-[16%] top-12 hidden h-0.5 md:block"
+              style={{
+                background:
+                  "linear-gradient(90deg, var(--theme-accent), var(--theme-gold), #059669)",
+                opacity: 0.35,
+              }}
+            />
+            <div className="relative z-10 grid gap-6 md:grid-cols-3">
             {[
               {
                 step: "01",
@@ -554,6 +662,7 @@ export default function HeroPage() {
                 </SpotlightCard>
               </AnimatedContent>
             ))}
+            </div>
           </div>
         </section>
 

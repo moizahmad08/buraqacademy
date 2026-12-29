@@ -331,6 +331,70 @@
   animation: star-border-spin 3.8s linear infinite;
 }
 
+/* Architectural Hero Grid & Ambient Section Mesh */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+}
+
+.mesh-section-bg {
+  background-image:
+    radial-gradient(600px circle at 15% 20%, var(--theme-accent-soft), transparent 55%),
+    radial-gradient(500px circle at 85% 80%, var(--theme-spotlight), transparent 55%);
+}
+
+/* Flagship Featured Course Animated Border Ring */
+.featured-course-ring {
+  position: relative;
+  padding: 2px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -15px rgba(11, 31, 58, 0.22);
+}
+
+.featured-course-ring::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--theme-accent) 65deg,
+    var(--theme-gold) 130deg,
+    #ffffff 165deg,
+    var(--theme-gold) 200deg,
+    transparent 270deg
+  );
+  animation: star-border-spin 8s linear infinite;
+}
+
+/* Animated Header Nav Link Underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--theme-accent), var(--theme-gold));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .shiny-text,
@@ -340,6 +404,7 @@
   .float-gentle,
   .marquee-track,
   .star-border-glow,
+  .featured-course-ring::before,
   .word-flip-in,
   .ping-slow {
     animation: none !important;
@@ -393,6 +458,8 @@
   border-color: var(--theme-card-border) !important;
 }
 
+[data-theme="midnight"] input:not([type="checkbox"]):not([type="radio"]):not(.exam-protected *),
+[data-theme="aurora"] input:not([type="checkbox"]):not([type="radio"]):not(.exam-protected *),
 [data-theme="midnight"] select,
 [data-theme="aurora"] select,
 [data-theme="midnight"] textarea,

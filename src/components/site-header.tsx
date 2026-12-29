@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/#features", label: "Platform" },
-  { href: "/#courses", label: "Courses" },
+  { href: "/#courses", label: "Course" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/#faculty", label: "Faculty" },
+  { href: "/demo-test", label: "Free Demo" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -41,7 +41,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold transition-opacity hover:opacity-75"
+              className="nav-link-underline text-sm font-semibold transition-colors duration-200"
               style={{ color: "var(--theme-ink-secondary)" }}
             >
               {link.label}
