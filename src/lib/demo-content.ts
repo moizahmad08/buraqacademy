@@ -16,8 +16,8 @@ export const DEMO_COURSES: DemoCourseCard[] = [
     cadreBadge: "All-in-One • PST • CT • SST • All Cadres",
     description:
       "One complete course with everything included — KP textbook-aligned MCQ bank, daily quizzes, weekly subject tests, full-length timed 100-MCQ CBTs, PDF revision notes, recorded lectures, and live merit calculation.",
-    feePkr: 3000,
-    feeLabel: "PKR 3,000",
+    feePkr: 2500,
+    feeLabel: "PKR 2,500",
     durationLabel: "Full Exam Season Access",
     highlights: [
       "Covers all ETEA teaching cadres (PST, CT, SST, DM, PET, TT & AT) in one enrollment",
@@ -104,7 +104,7 @@ export const DEMO_PAYMENT_INSTRUCTIONS = {
   bankOrWalletName: "Easypaisa Account",
   accountTitle: "Farooq Ahmad Khan",
   accountNumber: "0345 3027074",
-  feeLabel: "PKR 3,000 (All-in-One Complete Course)",
+  feeLabel: "PKR 2,500 (All-in-One Complete Course)",
   whatsappDisplay: "+92 345 3027074",
   whatsappHref: "https://wa.me/923453027074",
   supportEmail: "info@buraqacademy.pk",

@@ -59,7 +59,7 @@ async function main() {
       title: "Buraq Academy Complete ETEA All-in-One Course",
       description:
         "One complete course with everything included — KP textbook-aligned MCQ bank, daily quizzes, weekly subject tests, full-length timed 100-MCQ CBTs, PDF revision notes, recorded lectures, and live merit calculation.",
-      feePkr: 3000,
+      feePkr: 2500,
       isDemoPlaceholder: false,
       durationLabel: "Full Exam Season Access",
       isFeatured: true,
