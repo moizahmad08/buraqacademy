@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const FAQ_ITEMS = [
   {
     q: "How fast is my student portal unlocked after uploading a payment receipt?",
-    a: "As soon as you upload your Meezan Bank or EasyPaisa receipt photo or PDF, our admin team receives an instant alert. Most payments are verified within a few hours, generating your official receipt number and unlocking all CBTs and notes automatically.",
+    a: "As soon as you upload your Easypaisa (0345 3027074 — Farooq Ahmad Khan) receipt photo or PDF, our admin team receives an instant alert. Most payments are verified within a few hours, generating your official receipt number and unlocking all CBTs and notes automatically.",
   },
   {
     q: "What happens if my mobile internet or electricity drops during a timed CBT?",

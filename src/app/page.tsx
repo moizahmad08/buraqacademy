@@ -420,30 +420,40 @@ export default function HeroPage() {
               </div>
             </AnimatedContent>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div
+              className={cn(
+                "mt-10 grid gap-6",
+                DEMO_COURSES.length === 1
+                  ? "mx-auto max-w-3xl grid-cols-1"
+                  : "md:grid-cols-3"
+              )}
+            >
               {DEMO_COURSES.map((course, idx) => (
                 <AnimatedContent key={course.slug} delayMs={idx * 90}>
                   <SpotlightCard className="h-full">
-                    <div className="flex h-full flex-col justify-between p-6">
+                    <div className="flex h-full flex-col justify-between p-6 sm:p-8">
                       <div>
-                        <div className="mb-3 flex items-center justify-between gap-2">
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                           <Badge variant="blue">{course.cadreBadge}</Badge>
-                          <span className="rounded-lg bg-[#FEFCE8] px-2.5 py-1 text-xs font-extrabold text-[#A16207] border border-[#FDE047]/60">
+                          <span className="rounded-lg bg-[#FEFCE8] px-3 py-1 text-xs font-extrabold text-[#A16207] border border-[#FDE047]/60">
                             {course.feeLabel}
                           </span>
                         </div>
-                        <h3 className="text-lg font-extrabold tracking-tight">
+                        <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">
                           {course.title}
                         </h3>
                         <p
-                          className="mt-2 text-sm leading-relaxed"
+                          className="mt-2.5 text-sm leading-relaxed sm:text-base"
                           style={{ color: "var(--theme-ink-secondary)" }}
                         >
                           {course.description}
                         </p>
 
                         <ul
-                          className="mt-5 space-y-2.5 text-sm"
+                          className={cn(
+                            "mt-6 grid gap-3 text-sm",
+                            DEMO_COURSES.length === 1 && "sm:grid-cols-2"
+                          )}
                           style={{ color: "var(--theme-ink-secondary)" }}
                         >
                           {course.highlights.map((item) => (
@@ -456,15 +466,20 @@ export default function HeroPage() {
                       </div>
 
                       <div
-                        className="mt-6 border-t pt-4"
+                        className="mt-7 flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
                         style={{ borderColor: "var(--theme-card-border)" }}
                       >
-                        <p
-                          className="mb-3 text-xs"
+                        <div
+                          className="text-xs space-y-0.5"
                           style={{ color: "var(--theme-ink-secondary)" }}
                         >
-                          Schedule: <strong>{course.durationLabel}</strong>
-                        </p>
+                          <p>
+                            Access: <strong>{course.durationLabel}</strong>
+                          </p>
+                          <p>
+                            Easypaisa: <strong>0345 3027074</strong> (Farooq Ahmad Khan)
+                          </p>
+                        </div>
                         <Link
                           href={`/signup?course=${encodeURIComponent(course.slug)}`}
                           className={cn(
@@ -472,10 +487,10 @@ export default function HeroPage() {
                               variant: "primary",
                               size: "default",
                             }),
-                            "w-full"
+                            DEMO_COURSES.length === 1 ? "sm:w-auto w-full" : "w-full"
                           )}
                         >
-                          Enroll in this series
+                          Enroll in Complete Course
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
@@ -513,7 +528,7 @@ export default function HeroPage() {
                 step: "02",
                 title: "Pay & Upload Receipt",
                 icon: FileCheck2,
-                body: "Transfer via Meezan Bank or EasyPaisa and upload a clear photo or PDF of your receipt.",
+                body: "Transfer via Easypaisa (0345 3027074 — Farooq Ahmad Khan) and upload a clear photo or PDF of your receipt.",
               },
               {
                 step: "03",

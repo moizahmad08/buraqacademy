@@ -39,42 +39,32 @@ async function main() {
     },
   });
 
+  // Unpublish legacy split courses if present so only the single All-in-One course is active
+  await prisma.course.updateMany({
+    where: {
+      slug: {
+        in: [
+          "etea-pst-complete-test-series",
+          "etea-ct-preparation-mock-series",
+          "etea-sst-general-cbt-series",
+        ],
+      },
+    },
+    data: { isPublished: false, isFeatured: false },
+  });
+
   const courses = [
     {
-      slug: "etea-pst-complete-test-series",
-      title: "ETEA PST Complete CBT Test Series",
+      slug: "buraq-etea-all-in-one-course",
+      title: "Buraq Academy Complete ETEA All-in-One Course",
       description:
-        "Complete KP textbook-aligned preparation with daily quizzes, weekly subject tests, and 15 full-length timed 100-MCQ computer-based mock exams.",
-      feePkr: 2500,
+        "One complete course with everything included — KP textbook-aligned MCQ bank, daily quizzes, weekly subject tests, full-length timed 100-MCQ CBTs, PDF revision notes, recorded lectures, and live merit calculation.",
+      feePkr: 3000,
       isDemoPlaceholder: false,
-      durationLabel: "3 Months Batch",
+      durationLabel: "Full Exam Season Access",
       isFeatured: true,
       isPublished: true,
       sortOrder: 1,
-    },
-    {
-      slug: "etea-ct-preparation-mock-series",
-      title: "ETEA CT Preparation & Mock Series",
-      description:
-        "Focused topic-by-topic practice covering Pedagogy, General Science, Mathematics, English, Urdu, and Islamiat with verified explanations.",
-      feePkr: 3000,
-      isDemoPlaceholder: false,
-      durationLabel: "3 Months Batch",
-      isFeatured: true,
-      isPublished: true,
-      sortOrder: 2,
-    },
-    {
-      slug: "etea-sst-general-cbt-series",
-      title: "ETEA SST (General & Science) CBT Series",
-      description:
-        "High-yield MCQ bank, 20 full-length timed mock exams, score progress charts, and structured revision for Secondary School Teacher candidates.",
-      feePkr: 3500,
-      isDemoPlaceholder: false,
-      durationLabel: "4 Months Batch",
-      isFeatured: true,
-      isPublished: true,
-      sortOrder: 3,
     },
   ];
 
@@ -127,16 +117,26 @@ async function main() {
 
   await prisma.siteSetting.upsert({
     where: { key: "payment_instructions" },
-    update: {},
+    update: {
+      valueJson: {
+        isDemoPlaceholder: false,
+        bankOrWalletName: "Easypaisa Account",
+        accountTitle: "Farooq Ahmad Khan",
+        accountNumber: "0345 3027074",
+        instructions:
+          "Transfer the course fee to the official Easypaisa account above (0345 3027074 — Farooq Ahmad Khan), then upload a clear photo or PDF of your payment receipt for admin approval.",
+      },
+      updatedByUserId: admin.id,
+    },
     create: {
       key: "payment_instructions",
       valueJson: {
         isDemoPlaceholder: false,
-        bankOrWalletName: "Meezan Bank / EasyPaisa",
-        accountTitle: "Buraq Academy Peshawar",
-        accountNumber: "0311-9428100 (EasyPaisa) • 0214-0105829411 (Meezan Bank)",
+        bankOrWalletName: "Easypaisa Account",
+        accountTitle: "Farooq Ahmad Khan",
+        accountNumber: "0345 3027074",
         instructions:
-          "Transfer the course fee to the official Buraq Academy account above, then upload a clear photo or PDF of your payment receipt for admin approval.",
+          "Transfer the course fee to the official Easypaisa account above (0345 3027074 — Farooq Ahmad Khan), then upload a clear photo or PDF of your payment receipt for admin approval.",
       },
       updatedByUserId: admin.id,
     },

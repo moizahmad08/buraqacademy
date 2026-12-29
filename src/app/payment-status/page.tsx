@@ -146,7 +146,7 @@ export default async function PaymentStatusPage() {
                       <dt className="text-[#92400E]">Selected Course:</dt>
                       <dd className="text-right font-semibold">
                         {latestPayment?.enrollment.course.title ??
-                          "ETEA PST Complete CBT Test Series"}
+                          "Buraq Academy Complete ETEA All-in-One Course"}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-4">

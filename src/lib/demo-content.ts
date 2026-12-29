@@ -11,48 +11,21 @@ export interface DemoCourseCard {
 
 export const DEMO_COURSES: DemoCourseCard[] = [
   {
-    slug: "etea-pst-complete-test-series",
-    title: "ETEA PST Complete CBT Test Series",
-    cadreBadge: "PST • Primary Teacher",
+    slug: "buraq-etea-all-in-one-course",
+    title: "Buraq Academy Complete ETEA All-in-One Course",
+    cadreBadge: "All-in-One • PST • CT • SST • All Cadres",
     description:
-      "Complete KP textbook-aligned preparation with daily quizzes, weekly subject tests, and 15 full-length timed 100-MCQ computer-based mock exams.",
-    feePkr: 2500,
-    feeLabel: "PKR 2,500",
-    durationLabel: "3 Months Batch",
-    highlights: [
-      "15 full-length server-timed CBTs with autosave",
-      "English, Urdu & Arabic RTL question rendering",
-      "Subject-wise weak-area feedback after every test",
-    ],
-  },
-  {
-    slug: "etea-ct-preparation-mock-series",
-    title: "ETEA CT Preparation & Mock Series",
-    cadreBadge: "CT • Certified Teacher",
-    description:
-      "Focused topic-by-topic practice covering Pedagogy, General Science, Mathematics, English, Urdu, and Islamiat with verified explanations.",
+      "One complete course with everything included — KP textbook-aligned MCQ bank, daily quizzes, weekly subject tests, full-length timed 100-MCQ CBTs, PDF revision notes, recorded lectures, and live merit calculation.",
     feePkr: 3000,
     feeLabel: "PKR 3,000",
-    durationLabel: "3 Months Batch",
+    durationLabel: "Full Exam Season Access",
     highlights: [
-      "Randomized question & option order per attempt",
-      "Detailed answer review & textbook references",
-      "PDF revision notes, recorded lectures & live Q&A",
-    ],
-  },
-  {
-    slug: "etea-sst-general-cbt-series",
-    title: "ETEA SST (General & Science) CBT Series",
-    cadreBadge: "SST • Secondary Teacher",
-    description:
-      "High-yield MCQ bank, 20 full-length timed mock exams, score progress charts, and structured revision designed for Secondary School Teacher candidates.",
-    feePkr: 3500,
-    feeLabel: "PKR 3,500",
-    durationLabel: "4 Months Batch",
-    highlights: [
-      "Mobile-first CBT screen for Android & desktop",
-      "Interactive KP teaching merit aggregate calculator",
-      "Verified enrollment with official academy receipt",
+      "Covers all ETEA teaching cadres (PST, CT, SST, DM, PET, TT & AT) in one enrollment",
+      "Full-length server-timed 100-MCQ CBTs with instant autosave & auto-submit",
+      "Authentic Nastaliq Urdu & Arabic RTL question rendering for Android & desktop",
+      "All PDF study notes, recorded video lectures & live class links included",
+      "Subject-wise weak-area analytics & interactive KP merit aggregate calculator",
+      "Verified enrollment with official receipt & instant WhatsApp notifications",
     ],
   },
 ];
@@ -114,9 +87,9 @@ export const DEMO_SUCCESS_STORIES = [
 export const DEMO_ANNOUNCEMENTS = [
   {
     date: "Spring 2026 Batch",
-    title: "Registrations Open for PST, CT & SST Full-Length CBT Series",
+    title: "Admissions Open — Complete ETEA All-in-One Course",
     summary:
-      "Sign up, transfer your course fee via Meezan Bank or EasyPaisa, upload your receipt, and unlock full portal access upon fast admin verification.",
+      "One course with everything included! Sign up, transfer your fee via Easypaisa (0345 3027074 — Farooq Ahmad Khan), upload your receipt, and unlock full portal access.",
   },
   {
     date: "Free Sample Test",
@@ -128,12 +101,12 @@ export const DEMO_ANNOUNCEMENTS = [
 
 export const DEMO_PAYMENT_INSTRUCTIONS = {
   isDemoPlaceholder: false,
-  bankOrWalletName: "Meezan Bank / EasyPaisa",
-  accountTitle: "Buraq Academy Peshawar",
-  accountNumber: "0311-9428100 (EasyPaisa) • 0214-0105829411 (Meezan Bank)",
-  feeLabel: "PKR 2,500 – PKR 3,500 (by selected series)",
-  whatsappDisplay: "+92 311 9428100",
-  whatsappHref: "https://wa.me/923119428100",
+  bankOrWalletName: "Easypaisa Account",
+  accountTitle: "Farooq Ahmad Khan",
+  accountNumber: "0345 3027074",
+  feeLabel: "PKR 3,000 (All-in-One Complete Course)",
+  whatsappDisplay: "+92 345 3027074",
+  whatsappHref: "https://wa.me/923453027074",
   supportEmail: "info@buraqacademy.pk",
   location: "University Road, Peshawar, Khyber Pakhtunkhwa",
 };
