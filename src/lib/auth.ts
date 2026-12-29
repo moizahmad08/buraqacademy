@@ -15,7 +15,7 @@ const SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
  */
 export const betterAuthInstance = betterAuth({
   database: prismaAdapter(prisma, {
-    provider: "postgresql",
+    provider: "mysql",
   }),
   secret:
     process.env.BETTER_AUTH_SECRET ||

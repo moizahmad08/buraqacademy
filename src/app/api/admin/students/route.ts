@@ -39,10 +39,10 @@ export async function GET(request: NextRequest) {
 
     if (query.length > 0) {
       whereClause.OR = [
-        { name: { contains: query, mode: "insensitive" } },
-        { email: { contains: query, mode: "insensitive" } },
-        { phoneE164: { contains: query, mode: "insensitive" } },
-        { student: { studentCode: { contains: query, mode: "insensitive" } } },
+        { name: { contains: query } },
+        { email: { contains: query } },
+        { phoneE164: { contains: query } },
+        { student: { studentCode: { contains: query } } },
       ];
     }
 

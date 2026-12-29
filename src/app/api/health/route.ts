@@ -18,9 +18,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       status: "ok",
       db: "connected",
-      transport: process.env.DATABASE_URL?.includes(".neon.tech")
-        ? "neon-https-ws"
-        : "postgres-tcp",
+      transport: "mysql",
       users,
       timestamp: new Date().toISOString(),
     });

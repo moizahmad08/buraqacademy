@@ -36,8 +36,8 @@ export async function GET(request: NextRequest) {
     }
     if (query) {
       whereClause.OR = [
-        { stemText: { contains: query, mode: "insensitive" } },
-        { sourceReference: { contains: query, mode: "insensitive" } },
+        { stemText: { contains: query } },
+        { sourceReference: { contains: query } },
       ];
     }
 

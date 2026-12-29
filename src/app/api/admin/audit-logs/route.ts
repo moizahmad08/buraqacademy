@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
     const logs = await prisma.auditLog.findMany({
       where: actionFilter
-        ? { action: { contains: actionFilter, mode: "insensitive" } }
+        ? { action: { contains: actionFilter } }
         : {},
       orderBy: { createdAt: "desc" },
       take: 100,
