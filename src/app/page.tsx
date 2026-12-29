@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   BarChart3,
   BookOpen,
   CheckCircle2,
@@ -40,10 +39,8 @@ import { cn } from "@/lib/utils";
 import {
   DEMO_ANNOUNCEMENTS,
   DEMO_COURSES,
-  DEMO_FACULTY,
   DEMO_FREE_RESOURCES,
   DEMO_PAYMENT_INSTRUCTIONS,
-  DEMO_SUCCESS_STORIES,
 } from "@/lib/demo-content";
 
 export default function HeroPage() {
@@ -602,76 +599,6 @@ export default function HeroPage() {
                   </AnimatedContent>
                 ))}
               </div>
-            </div>
-
-            {/* Faculty + Stories */}
-            <div className="grid gap-12 lg:grid-cols-2">
-              <AnimatedContent>
-                <Badge variant="navy" className="mb-2">
-                  Academic Team
-                </Badge>
-                <h2 className="text-2xl font-extrabold tracking-tight">
-                  Dedicated KP Faculty
-                </h2>
-                <div className="mt-6 space-y-4">
-                  {DEMO_FACULTY.map((member) => {
-                    const initials = member.name
-                      .split(" ")
-                      .slice(0, 2)
-                      .map((p) => p[0])
-                      .join("");
-                    return (
-                      <SpotlightCard key={member.name} className="p-4">
-                        <div className="flex items-start gap-4">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0B1F3A] text-xs font-extrabold text-[#FDE047]">
-                            {initials}
-                          </div>
-                          <div>
-                            <p className="font-bold">{member.name}</p>
-                            <p
-                              className="text-xs font-bold"
-                              style={{ color: "var(--theme-accent)" }}
-                            >
-                              {member.role}
-                            </p>
-                            <p
-                              className="mt-1.5 text-sm"
-                              style={{ color: "var(--theme-ink-secondary)" }}
-                            >
-                              {member.bio}
-                            </p>
-                          </div>
-                        </div>
-                      </SpotlightCard>
-                    );
-                  })}
-                </div>
-              </AnimatedContent>
-
-              <AnimatedContent delayMs={120}>
-                <Badge variant="gold" className="mb-2">
-                  Published with Consent
-                </Badge>
-                <h2 className="text-2xl font-extrabold tracking-tight">
-                  Student Success Stories
-                </h2>
-                <div className="mt-6 space-y-4">
-                  {DEMO_SUCCESS_STORIES.map((story) => (
-                    <SpotlightCard key={story.studentName} className="p-5">
-                      <Award className="mb-2.5 h-5 w-5 text-[#D4A017]" />
-                      <p className="text-sm italic leading-relaxed">
-                        &ldquo;{story.quote}&rdquo;
-                      </p>
-                      <div className="mt-3 text-xs">
-                        <span className="font-bold">{story.studentName}</span>{" "}
-                        <span style={{ color: "var(--theme-ink-secondary)" }}>
-                          — {story.cadre}
-                        </span>
-                      </div>
-                    </SpotlightCard>
-                  ))}
-                </div>
-              </AnimatedContent>
             </div>
           </div>
         </section>
