@@ -105,8 +105,8 @@ export const DEMO_PAYMENT_INSTRUCTIONS = {
   accountTitle: "Farooq Ahmad Khan",
   accountNumber: "0345 3027074",
   feeLabel: "PKR 2,500 (All-in-One Complete Course)",
-  whatsappDisplay: "+92 345 3027074",
-  whatsappHref: "https://wa.me/923453027074",
+  whatsappDisplay: "+92 330 6874242",
+  whatsappHref: "https://wa.me/923306874242",
   supportEmail: "info@buraqacademy.pk",
   location: "University Road, Peshawar, Khyber Pakhtunkhwa",
 };

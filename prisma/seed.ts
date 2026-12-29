@@ -9,7 +9,7 @@ async function main() {
     process.env.SEED_ADMIN_EMAIL || "admin@buraqacademy.pk"
   ).toLowerCase();
   const adminPhone = normalizePhoneNumber(
-    process.env.SEED_ADMIN_PHONE || "+923119428100"
+    process.env.SEED_ADMIN_PHONE || "+923306874242"
   );
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || "ChangeMe!2026";
 
@@ -21,7 +21,7 @@ async function main() {
 
   const admin = await prisma.user.upsert({
     where: { email: adminEmail },
-    update: {},
+    update: { phoneE164: adminPhone },
     create: {
       name: "Buraq Academy Admin",
       email: adminEmail,
